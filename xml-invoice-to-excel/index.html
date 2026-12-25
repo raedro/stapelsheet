@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to get an XML invoice into Excel | StapelSheet</title>
+<meta name="description" content="Two ways to get XRechnung, Peppol, Factur-X or ZATCA invoice data into Excel: Power Query for a single file, and a browser tool for a whole pile.">
+<link rel="canonical" href="https://raedro.github.io/stapelsheet/xml-invoice-to-excel/">
+<link rel="alternate" hreflang="en" href="https://raedro.github.io/stapelsheet/xml-invoice-to-excel/">
+<link rel="alternate" hreflang="de" href="https://raedro.github.io/stapelsheet/de/xrechnung-in-excel/">
+<link rel="alternate" hreflang="ar" href="https://raedro.github.io/stapelsheet/ar/xml-to-excel/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="site"><a class="logo" href="../"><img src="../icon.svg" alt="" width="28" height="28"><span>StapelSheet</span></a></header>
+<main class="guide"><h1>How to get an XML invoice into Excel</h1><p class="lead">An e-invoice in XML holds every amount, tax rate and item as data. Excel can read that data, but not in one obvious step. Here is what works.</p>
+<h2>First, know which file you have</h2><p>XRechnung, Peppol BIS, PINT AE and ZATCA invoices are XML files. They use one of two layouts: UBL, where the file starts with Invoice or CreditNote, or CII, where it starts with CrossIndustryInvoice.</p><p>ZUGFeRD and Factur-X look like normal PDFs, but the XML is attached inside. Adobe Acrobat Reader shows it in the attachments panel, where you can save it.</p><p>A plain PDF or a scan contains no invoice data. No converter can read exact fields from it without guessing.</p>
+<h2>One file: use Power Query in Excel</h2><p>In Excel for Windows, open Data, Get Data, From File, From XML and pick the invoice. The navigator shows nested tables. Choose Transform Data and expand the columns you need, for example the totals or the invoice lines.</p><p>This costs nothing and is fine for one supplier. It becomes slow when suppliers use different layouts, because UBL and CII need separate queries, and optional fields change the columns.</p>
+<h2>Do not open and save the original in Excel</h2><p>If you save the XML from Excel, you change the file. The original e-invoice is the document you have to keep, so work on a copy.</p>
+<h2>A whole pile: read them together</h2><p>StapelSheet reads UBL and CII files, ZUGFeRD PDFs and ZIP archives in one go and writes one workbook with invoices, lines, VAT, totals and checks. It runs in your browser and uploads nothing. Exports of up to 5 invoices are free.</p>
+<p><a class="button primary" href="../">Open the tool</a></p></main>
+<footer class="site"><a href="mailto:stapelsheet@agentmail.to">Contact: <bdi>stapelsheet@agentmail.to</bdi></a></footer>
+</body>
+</html>

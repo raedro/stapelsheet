@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self' blob:; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.lemonsqueezy.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحويل الفواتير الإلكترونية XML إلى Excel: زاتكا وPINT AE | StapelSheet</title>
+<meta name="description" content="حوّل مجموعة فواتير إلكترونية بصيغة XML إلى ملف Excel واحد مع البنود والضريبة وكشف المكرر. يعمل داخل المتصفح دون رفع أي ملف.">
+<link rel="canonical" href="https://raedro.github.io/stapelsheet/ar/">
+<link rel="alternate" hreflang="en" href="https://raedro.github.io/stapelsheet/">
+<link rel="alternate" hreflang="de" href="https://raedro.github.io/stapelsheet/de/">
+<link rel="alternate" hreflang="ar" href="https://raedro.github.io/stapelsheet/ar/">
+<link rel="alternate" hreflang="x-default" href="https://raedro.github.io/stapelsheet/">
+<meta property="og:title" content="كومة فواتير XML تدخل، وملف Excel واحد يخرج.">
+<meta property="og:description" content="حوّل مجموعة فواتير إلكترونية بصيغة XML إلى ملف Excel واحد مع البنود والضريبة وكشف المكرر. يعمل داخل المتصفح دون رفع أي ملف.">
+<meta property="og:url" content="https://raedro.github.io/stapelsheet/ar/">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/arabic-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"StapelSheet","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://raedro.github.io/stapelsheet/ar/","description":"حوّل مجموعة فواتير إلكترونية بصيغة XML إلى ملف Excel واحد مع البنود والضريبة وكشف المكرر. يعمل داخل المتصفح دون رفع أي ملف.","offers":{"@type":"Offer","price":"49","priceCurrency":"EUR"}}</script>
+</head>
+<body data-base="../">
+<header class="site">
+<a class="logo" href="../ar/"><img src="../icon.svg" alt="" width="28" height="28"><span>StapelSheet</span></a>
+<nav><a href="../ar/xml-to-excel/">دليل</a><a href="#price">السعر</a><a href="#faq">أسئلة</a><a href="../" lang="en" hreflang="en">English</a><a href="../de/" lang="de" hreflang="de">Deutsch</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="pitch"><h1>كومة فواتير XML تدخل، وملف Excel واحد يخرج.</h1><p class="lead">ضع فواتيرك الإلكترونية هنا. يقرؤها StapelSheet داخل متصفحك، ويراجع المجاميع، ويكشف المكرر، ويكتب ملف عمل مرتبًا. لا تغادر أي فاتورة جهازك.</p></div>
+<div class="stack">
+<button type="button" id="drop"><span class="big">ضع ملفات XML أو PDF أو ZIP هنا</span><span class="button primary">اختر الملفات</span><span class="formats">ZATCA، PINT AE، Peppol BIS، XRechnung، ZUGFeRD، Factur-X</span></button>
+<input type="file" id="file" multiple accept=".xml,.pdf,.zip" hidden aria-label="اختر الملفات">
+</div>
+<button type="button" class="link" id="sample">جرّب بفواتير نموذجية</button>
+</section>
+<p id="progress" role="status"></p>
+<section id="results"></section>
+<section class="about"><h2>ماذا ستجد في ملف Excel</h2><dl class="tabs"><div><dt>الفواتير</dt><dd>سطر لكل فاتورة: الرقم والتواريخ والبائع ورقمه الضريبي والمبلغ قبل الضريبة وبعدها والمستحق وIBAN ومرجع الدفع.</dd></div><div><dt>البنود</dt><dd>كل الأصناف من كل الفواتير مع الكمية وسعر الوحدة ونسبة الضريبة، جاهزة للتصفية.</dd></div><div><dt>الضريبة</dt><dd>المبلغ الخاضع والضريبة لكل نسبة وفئة، مع سبب الإعفاء.</dd></div><div><dt>المجاميع</dt><dd>مجموع كل عملة على حدة. الإشعارات الدائنة مطروحة، والفواتير المكررة غير محسوبة.</dd></div><div><dt>المراجعة</dt><dd>مجاميع لا تتطابق، وبيانات ناقصة، وأرقام IBAN خاطئة، وفواتير وصلت مرتين.</dd></div></dl></section>
+<section class="about"><h2>لماذا تكبر الكومة</h2><p class="sub">الفوترة الإلكترونية تصبح إلزامية على مراحل. جرت المراجعة في 26 ديسمبر 2026، فتأكد من موعدك مع مستشارك الضريبي.</p><ul class="dates"><li><h3>السعودية</h3><p class="day">1 فبراير 2027</p><p>المجموعة 25 من مرحلة الربط، لمن تجاوزت إيراداته الخاضعة للضريبة 187,500 ريال. <a href="https://kpmg.com/us/en/taxnewsflash/news/2026/07/saudi-arabia-e-invoicing-mandatory-for-taxpayers-with-revenue-above-sar-187500.html" rel="noopener">المصدر</a></p></li><li><h3>الإمارات</h3><p class="day">1 يناير 2027</p><p>بدء التطبيق لمن تبلغ إيراداته 50 مليون درهم أو أكثر، ثم بقية الشركات في 1 يوليو 2027. <a href="https://avask.com/blog/e-invoicing-uae/" rel="noopener">المصدر</a></p></li><li><h3>ألمانيا</h3><p class="day">1 يناير 2027</p><p>إصدار الفواتير الإلكترونية إلزامي لمن تجاوزت مبيعاته 800 ألف يورو في السنة السابقة، ثم البقية في 2028. <a href="https://www.ihk.de/erfurt/branchen/aktuelles/e-rechnung-diese-fristen-muessen-unternehmen-beachten-7266928" rel="noopener">المصدر</a></p></li></ul></section>
+<section class="about" id="price"><h2>القراءة مجانية. ادفع مرة واحدة لتصدير الكل.</h2><div class="plans"><section class="plan"><h3>مجاني</h3><p class="amount"><bdi>€0</bdi></p><ul><li>قراءة ومراجعة أي عدد من الفواتير</li><li>عرض كل فاتورة وطباعتها</li><li>تصدير 5 فواتير في كل مرة</li></ul></section><section class="plan paid"><h3>الترخيص</h3><p class="amount"><bdi>€49</bdi></p><ul><li>تصدير أي عدد من الفواتير</li><li>الاستخدام على 3 أجهزة كحد أقصى</li><li>دفعة واحدة بلا اشتراك</li></ul><a class="button primary" data-buy href="mailto:stapelsheet@agentmail.to">الطلب بالبريد، €49</a><button type="button" class="link" data-key>لدي مفتاح ترخيص</button></section></div></section>
+<section class="about" id="faq"><h2>أسئلة</h2><details><summary>هل تُرفع فواتيري إلى الإنترنت؟</summary><p>لا. تُقرأ الملفات داخل متصفحك. يمكنك فتح الصفحة ثم قطع الإنترنت، وستظل قراءة ملفات XML تعمل.</p></details><details><summary>ماذا يرسل الموقع أو يخزّن؟</summary><p>لا ملفات تعريف ارتباط ولا أدوات تتبع. الصفحة مستضافة لدى GitHub الذي يرى عنوان IP مثل أي مستضيف. وعند تفعيل الترخيص يُرسل المفتاح إلى Lemon Squeezy للتحقق منه ويُحفظ في متصفحك.</p></details><details><summary>ما ملفات PDF المدعومة؟</summary><p>ملفات ZUGFeRD وFactur-X لأنها تحمل بيانات الفاتورة بداخلها. ملفات PDF العادية أو الممسوحة ضوئيًا لا تحتوي على هذه البيانات، وتظهر ضمن الملفات المتروكة.</p></details><details><summary>هل هذا تحقق رسمي؟</summary><p>لا. المراجعة تكشف أخطاء الحساب والبيانات الناقصة والمكرر، ولا تغني عن اعتماد هيئة الزكاة والضريبة والجمارك أو مزود الخدمة المعتمد.</p></details><details><summary>هل أحذف الملفات الأصلية بعد ذلك؟</summary><p>احتفظ بها. الفاتورة الإلكترونية الأصلية هي المستند القانوني، وملف Excel نسخة للعمل. لا يغيّر StapelSheet ملفاتك الأصلية.</p></details><details><summary>هل ينشئ الفواتير أو يرسلها؟</summary><p>لا. يقرأ الفواتير التي لديك.</p></details></section>
+</main>
+<footer class="site"><a href="mailto:stapelsheet@agentmail.to">تواصل معنا: <bdi>stapelsheet@agentmail.to</bdi></a><a href="../vendor/LICENSES.txt">تراخيص المكتبات المستخدمة</a></footer>
+<script type="module" src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+// One practical guide per language. Each explains the free manual way first.
+export const GUIDES = {
+  en: { slug: 'xml-invoice-to-excel', nav: 'Guide', title: 'How to get an XML invoice into Excel', description: 'Two ways to get XRechnung, Peppol, Factur-X or ZATCA invoice data into Excel: Power Query for a single file, and a browser tool for a whole pile.',
+    intro: 'An e-invoice in XML holds every amount, tax rate and item as data. Excel can read that data, but not in one obvious step. Here is what works.',
+    sections: [
+      ['First, know which file you have', ['XRechnung, Peppol BIS, PINT AE and ZATCA invoices are XML files. They use one of two layouts: UBL, where the file starts with Invoice or CreditNote, or CII, where it starts with CrossIndustryInvoice.', 'ZUGFeRD and Factur-X look like normal PDFs, but the XML is attached inside. Adobe Acrobat Reader shows it in the attachments panel, where you can save it.', 'A plain PDF or a scan contains no invoice data. No converter can read exact fields from it without guessing.']],
+      ['One file: use Power Query in Excel', ['In Excel for Windows, open Data, Get Data, From File, From XML and pick the invoice. The navigator shows nested tables. Choose Transform Data and expand the columns you need, for example the totals or the invoice lines.', 'This costs nothing and is fine for one supplier. It becomes slow when suppliers use different layouts, because UBL and CII need separate queries, and optional fields change the columns.']],
+      ['Do not open and save the original in Excel', ['If you save the XML from Excel, you change the file. The original e-invoice is the document you have to keep, so work on a copy.']],
+      ['A whole pile: read them together', ['StapelSheet reads UBL and CII files, ZUGFeRD PDFs and ZIP archives in one go and writes one workbook with invoices, lines, VAT, totals and checks. It runs in your browser and uploads nothing. Exports of up to 5 invoices are free.']],
+    ], cta: 'Open the tool' },
+  de: { slug: 'xrechnung-in-excel', nav: 'Anleitung', title: 'XRechnung und ZUGFeRD in Excel öffnen: so geht es', description: 'Zwei Wege, Daten aus XRechnung und ZUGFeRD nach Excel zu bringen: Power Query für eine Datei und ein Browser-Werkzeug für den ganzen Stapel.',
+    intro: 'Eine E-Rechnung enthält jeden Betrag, jeden Steuersatz und jede Position als Daten. Excel kann diese Daten lesen, aber nicht in einem offensichtlichen Schritt. Das funktioniert.',
+    sections: [
+      ['Zuerst klären: Welche Datei liegt vor?', ['Eine XRechnung ist eine reine XML-Datei. Sie nutzt einen von zwei Aufbauten: UBL, dann beginnt die Datei mit Invoice oder CreditNote, oder CII, dann beginnt sie mit CrossIndustryInvoice.', 'ZUGFeRD sieht aus wie ein normales PDF, das XML hängt aber darin. Im Adobe Acrobat Reader finden Sie es im Bereich Anlagen und können es dort speichern.', 'Ein einfaches PDF oder ein Scan enthält keine Rechnungsdaten.']],
+      ['Eine Datei: Power Query in Excel', ['Wählen Sie in Excel für Windows Daten, Daten abrufen, Aus Datei, Aus XML und dann die Rechnung. Der Navigator zeigt verschachtelte Tabellen. Mit Daten transformieren klappen Sie die gewünschten Spalten auf, etwa die Summen oder die Positionen.', 'Das kostet nichts und reicht für einen einzelnen Lieferanten. Mühsam wird es, wenn Lieferanten verschiedene Formate senden: UBL und CII brauchen getrennte Abfragen, und optionale Felder verändern die Spalten.']],
+      ['Das Original nicht aus Excel speichern', ['Wenn Sie das XML aus Excel heraus speichern, verändern Sie die Datei. Aufzubewahren ist die originale E-Rechnung. Arbeiten Sie deshalb mit einer Kopie.']],
+      ['Ein ganzer Stapel: alle zusammen lesen', ['StapelSheet liest UBL, CII, ZUGFeRD-PDFs und ZIP-Archive in einem Durchgang und schreibt eine Arbeitsmappe mit Rechnungen, Positionen, Umsatzsteuer, Summen und Prüfung. Es läuft im Browser und lädt nichts hoch. Bis zu 5 Rechnungen auf einmal exportieren Sie kostenlos.']],
+    ], cta: 'Zum Werkzeug' },
+  ar: { slug: 'xml-to-excel', nav: 'دليل', title: 'كيف تنقل فاتورة XML إلى Excel', description: 'طريقتان لنقل بيانات الفاتورة الإلكترونية إلى Excel: أداة Power Query لملف واحد، وأداة داخل المتصفح لمجموعة كاملة.',
+    intro: 'تحمل الفاتورة الإلكترونية بصيغة XML كل مبلغ ونسبة ضريبة وصنف على شكل بيانات. يستطيع Excel قراءتها، لكن ليس بخطوة واحدة واضحة. إليك ما ينجح.',
+    sections: [
+      ['اعرف نوع الملف أولًا', ['فواتير هيئة الزكاة والضريبة والجمارك في السعودية وفواتير PINT AE في الإمارات ملفات XML ببنية UBL، ويبدأ الملف بكلمة Invoice أو CreditNote.', 'فواتير ZUGFeRD وFactur-X الأوروبية تبدو كملف PDF عادي، لكن ملف XML مرفق بداخلها.', 'ملف PDF العادي أو الممسوح ضوئيًا لا يحتوي على بيانات الفاتورة.']],
+      ['ملف واحد: Power Query داخل Excel', ['في Excel على Windows افتح تبويب البيانات، ثم «الحصول على البيانات»، ثم «من ملف»، ثم «من XML»، واختر الفاتورة. ستظهر جداول متداخلة، فاختر «تحويل البيانات» ووسّع الأعمدة التي تحتاجها.', 'هذه الطريقة مجانية وتكفي لمورّد واحد. وتصبح بطيئة عندما يرسل كل مورّد بنية مختلفة، لأن الحقول الاختيارية تغيّر الأعمدة.']],
+      ['لا تحفظ الملف الأصلي من Excel', ['حفظ ملف XML من داخل Excel يغيّر محتواه. الفاتورة الأصلية هي المستند الذي يجب الاحتفاظ به، فاعمل على نسخة منها.']],
+      ['مجموعة كاملة: اقرأها معًا', ['يقرأ StapelSheet ملفات XML وملفات ZUGFeRD وملفات ZIP دفعة واحدة، ويكتب ملف عمل واحدًا فيه الفواتير والبنود والضريبة والمجاميع والمراجعة. يعمل داخل متصفحك ولا يرفع شيئًا. تصدير 5 فواتير في كل مرة مجاني.']],
+    ], cta: 'افتح الأداة' },
+};

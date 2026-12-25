@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XRechnung und ZUGFeRD in Excel öffnen: so geht es | StapelSheet</title>
+<meta name="description" content="Zwei Wege, Daten aus XRechnung und ZUGFeRD nach Excel zu bringen: Power Query für eine Datei und ein Browser-Werkzeug für den ganzen Stapel.">
+<link rel="canonical" href="https://raedro.github.io/stapelsheet/de/xrechnung-in-excel/">
+<link rel="alternate" hreflang="en" href="https://raedro.github.io/stapelsheet/xml-invoice-to-excel/">
+<link rel="alternate" hreflang="de" href="https://raedro.github.io/stapelsheet/de/xrechnung-in-excel/">
+<link rel="alternate" hreflang="ar" href="https://raedro.github.io/stapelsheet/ar/xml-to-excel/">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+<header class="site"><a class="logo" href="../"><img src="../../icon.svg" alt="" width="28" height="28"><span>StapelSheet</span></a></header>
+<main class="guide"><h1>XRechnung und ZUGFeRD in Excel öffnen: so geht es</h1><p class="lead">Eine E-Rechnung enthält jeden Betrag, jeden Steuersatz und jede Position als Daten. Excel kann diese Daten lesen, aber nicht in einem offensichtlichen Schritt. Das funktioniert.</p>
+<h2>Zuerst klären: Welche Datei liegt vor?</h2><p>Eine XRechnung ist eine reine XML-Datei. Sie nutzt einen von zwei Aufbauten: UBL, dann beginnt die Datei mit Invoice oder CreditNote, oder CII, dann beginnt sie mit CrossIndustryInvoice.</p><p>ZUGFeRD sieht aus wie ein normales PDF, das XML hängt aber darin. Im Adobe Acrobat Reader finden Sie es im Bereich Anlagen und können es dort speichern.</p><p>Ein einfaches PDF oder ein Scan enthält keine Rechnungsdaten.</p>
+<h2>Eine Datei: Power Query in Excel</h2><p>Wählen Sie in Excel für Windows Daten, Daten abrufen, Aus Datei, Aus XML und dann die Rechnung. Der Navigator zeigt verschachtelte Tabellen. Mit Daten transformieren klappen Sie die gewünschten Spalten auf, etwa die Summen oder die Positionen.</p><p>Das kostet nichts und reicht für einen einzelnen Lieferanten. Mühsam wird es, wenn Lieferanten verschiedene Formate senden: UBL und CII brauchen getrennte Abfragen, und optionale Felder verändern die Spalten.</p>
+<h2>Das Original nicht aus Excel speichern</h2><p>Wenn Sie das XML aus Excel heraus speichern, verändern Sie die Datei. Aufzubewahren ist die originale E-Rechnung. Arbeiten Sie deshalb mit einer Kopie.</p>
+<h2>Ein ganzer Stapel: alle zusammen lesen</h2><p>StapelSheet liest UBL, CII, ZUGFeRD-PDFs und ZIP-Archive in einem Durchgang und schreibt eine Arbeitsmappe mit Rechnungen, Positionen, Umsatzsteuer, Summen und Prüfung. Es läuft im Browser und lädt nichts hoch. Bis zu 5 Rechnungen auf einmal exportieren Sie kostenlos.</p>
+<p><a class="button primary" href="../">Zum Werkzeug</a></p></main>
+<footer class="site"><a href="mailto:stapelsheet@agentmail.to">Kontakt: <bdi>stapelsheet@agentmail.to</bdi></a></footer>
+</body>
+</html>

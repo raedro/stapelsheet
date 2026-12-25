@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيف تنقل فاتورة XML إلى Excel | StapelSheet</title>
+<meta name="description" content="طريقتان لنقل بيانات الفاتورة الإلكترونية إلى Excel: أداة Power Query لملف واحد، وأداة داخل المتصفح لمجموعة كاملة.">
+<link rel="canonical" href="https://raedro.github.io/stapelsheet/ar/xml-to-excel/">
+<link rel="alternate" hreflang="en" href="https://raedro.github.io/stapelsheet/xml-invoice-to-excel/">
+<link rel="alternate" hreflang="de" href="https://raedro.github.io/stapelsheet/de/xrechnung-in-excel/">
+<link rel="alternate" hreflang="ar" href="https://raedro.github.io/stapelsheet/ar/xml-to-excel/">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body>
+<header class="site"><a class="logo" href="../"><img src="../../icon.svg" alt="" width="28" height="28"><span>StapelSheet</span></a></header>
+<main class="guide"><h1>كيف تنقل فاتورة XML إلى Excel</h1><p class="lead">تحمل الفاتورة الإلكترونية بصيغة XML كل مبلغ ونسبة ضريبة وصنف على شكل بيانات. يستطيع Excel قراءتها، لكن ليس بخطوة واحدة واضحة. إليك ما ينجح.</p>
+<h2>اعرف نوع الملف أولًا</h2><p>فواتير هيئة الزكاة والضريبة والجمارك في السعودية وفواتير PINT AE في الإمارات ملفات XML ببنية UBL، ويبدأ الملف بكلمة Invoice أو CreditNote.</p><p>فواتير ZUGFeRD وFactur-X الأوروبية تبدو كملف PDF عادي، لكن ملف XML مرفق بداخلها.</p><p>ملف PDF العادي أو الممسوح ضوئيًا لا يحتوي على بيانات الفاتورة.</p>
+<h2>ملف واحد: Power Query داخل Excel</h2><p>في Excel على Windows افتح تبويب البيانات، ثم «الحصول على البيانات»، ثم «من ملف»، ثم «من XML»، واختر الفاتورة. ستظهر جداول متداخلة، فاختر «تحويل البيانات» ووسّع الأعمدة التي تحتاجها.</p><p>هذه الطريقة مجانية وتكفي لمورّد واحد. وتصبح بطيئة عندما يرسل كل مورّد بنية مختلفة، لأن الحقول الاختيارية تغيّر الأعمدة.</p>
+<h2>لا تحفظ الملف الأصلي من Excel</h2><p>حفظ ملف XML من داخل Excel يغيّر محتواه. الفاتورة الأصلية هي المستند الذي يجب الاحتفاظ به، فاعمل على نسخة منها.</p>
+<h2>مجموعة كاملة: اقرأها معًا</h2><p>يقرأ StapelSheet ملفات XML وملفات ZUGFeRD وملفات ZIP دفعة واحدة، ويكتب ملف عمل واحدًا فيه الفواتير والبنود والضريبة والمجاميع والمراجعة. يعمل داخل متصفحك ولا يرفع شيئًا. تصدير 5 فواتير في كل مرة مجاني.</p>
+<p><a class="button primary" href="../">افتح الأداة</a></p></main>
+<footer class="site"><a href="mailto:stapelsheet@agentmail.to">تواصل معنا: <bdi>stapelsheet@agentmail.to</bdi></a></footer>
+</body>
+</html>

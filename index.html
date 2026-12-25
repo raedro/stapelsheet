@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self' blob:; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.lemonsqueezy.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XML invoices to Excel: XRechnung, ZUGFeRD, Peppol, ZATCA | StapelSheet</title>
+<meta name="description" content="Turn a pile of XRechnung, ZUGFeRD, Factur-X, Peppol, PINT AE and ZATCA invoices into one Excel file. Runs in your browser. Nothing is uploaded.">
+<link rel="canonical" href="https://raedro.github.io/stapelsheet/">
+<link rel="alternate" hreflang="en" href="https://raedro.github.io/stapelsheet/">
+<link rel="alternate" hreflang="de" href="https://raedro.github.io/stapelsheet/de/">
+<link rel="alternate" hreflang="ar" href="https://raedro.github.io/stapelsheet/ar/">
+<link rel="alternate" hreflang="x-default" href="https://raedro.github.io/stapelsheet/">
+<meta property="og:title" content="A pile of XML invoices in. One Excel file out.">
+<meta property="og:description" content="Turn a pile of XRechnung, ZUGFeRD, Factur-X, Peppol, PINT AE and ZATCA invoices into one Excel file. Runs in your browser. Nothing is uploaded.">
+<meta property="og:url" content="https://raedro.github.io/stapelsheet/">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="preload" href="./fonts/sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"StapelSheet","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://raedro.github.io/stapelsheet/","description":"Turn a pile of XRechnung, ZUGFeRD, Factur-X, Peppol, PINT AE and ZATCA invoices into one Excel file. Runs in your browser. Nothing is uploaded.","offers":{"@type":"Offer","price":"49","priceCurrency":"EUR"}}</script>
+</head>
+<body data-base="./">
+<header class="site">
+<a class="logo" href="./"><img src="./icon.svg" alt="" width="28" height="28"><span>StapelSheet</span></a>
+<nav><a href="./xml-invoice-to-excel/">Guide</a><a href="#price">Price</a><a href="#faq">Questions</a><a href="./de/" lang="de" hreflang="de">Deutsch</a><a href="./ar/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="pitch"><h1>A pile of XML invoices in. One Excel file out.</h1><p class="lead">Drop your e-invoices. StapelSheet reads them in your browser, checks the sums, flags duplicates and writes one tidy workbook. No invoice leaves your computer.</p></div>
+<div class="stack">
+<button type="button" id="drop"><span class="big">Drop XML, PDF or ZIP files here</span><span class="button primary">Choose files</span><span class="formats">XRechnung, ZUGFeRD, Factur-X, Peppol BIS, PINT AE, ZATCA</span></button>
+<input type="file" id="file" multiple accept=".xml,.pdf,.zip" hidden aria-label="Choose files">
+</div>
+<button type="button" class="link" id="sample">Try it with sample invoices</button>
+</section>
+<p id="progress" role="status"></p>
+<section id="results"></section>
+<section class="about"><h2>What lands in the workbook</h2><dl class="tabs"><div><dt>Invoices</dt><dd>One row each: number, dates, seller, VAT ID, net, VAT, gross, amount to pay, IBAN and payment reference.</dd></div><div><dt>Lines</dt><dd>Every item from every invoice, with quantity, unit price and VAT rate, ready to filter.</dd></div><div><dt>VAT</dt><dd>Taxable amount and tax per rate and category, including the exemption reason.</dd></div><div><dt>Totals</dt><dd>Sums per currency. Credit notes are subtracted and duplicates are left out.</dd></div><div><dt>Checks</dt><dd>Sums that do not add up, missing fields, wrong IBAN check digits and invoices you received twice.</dd></div></dl></section>
+<section class="about"><h2>Why the pile is growing</h2><p class="sub">E-invoices are becoming mandatory in stages. Checked on 26 December 2026; confirm your own date with your tax adviser.</p><ul class="dates"><li><h3>Germany</h3><p class="day">1 January 2027</p><p>Businesses with more than €800,000 turnover in the previous year must send e-invoices to business customers. The rest follow in 2028. <a href="https://www.ihk.de/erfurt/branchen/aktuelles/e-rechnung-diese-fristen-muessen-unternehmen-beachten-7266928" rel="noopener">Source</a></p></li><li><h3>United Arab Emirates</h3><p class="day">1 January 2027</p><p>Go-live for businesses with revenue of AED 50 million or more. Smaller businesses follow on 1 July 2027. <a href="https://avask.com/blog/e-invoicing-uae/" rel="noopener">Source</a></p></li><li><h3>Saudi Arabia</h3><p class="day">1 February 2027</p><p>Wave 25 of the integration phase, for VAT-taxable revenue above SAR 187,500. <a href="https://kpmg.com/us/en/taxnewsflash/news/2026/07/saudi-arabia-e-invoicing-mandatory-for-taxpayers-with-revenue-above-sar-187500.html" rel="noopener">Source</a></p></li></ul></section>
+<section class="about" id="price"><h2>Free to read. One payment to export everything.</h2><div class="plans"><section class="plan"><h3>Free</h3><p class="amount"><bdi>€0</bdi></p><ul><li>Read and check any number of invoices</li><li>View and print each one</li><li>Export 5 invoices at a time</li></ul></section><section class="plan paid"><h3>Licence</h3><p class="amount"><bdi>€49</bdi></p><ul><li>Export any number of invoices</li><li>Use it on up to 3 computers</li><li>Paid once, no subscription</li></ul><a class="button primary" data-buy href="mailto:stapelsheet@agentmail.to">Order by email, €49</a><button type="button" class="link" data-key>I have a licence key</button></section></div></section>
+<section class="about" id="faq"><h2>Questions</h2><details><summary>Are my invoices uploaded?</summary><p>No. The files are read by code running in your browser tab. You can load this page, disconnect from the internet, and it still works for XML files.</p></details><details><summary>What does this site send or store?</summary><p>No cookies and no analytics. GitHub hosts the page and sees your IP address, as any web host does. If you activate a licence, the key is sent to Lemon Squeezy to check it and is stored in your browser.</p></details><details><summary>Which PDFs work?</summary><p>ZUGFeRD and Factur-X PDFs, which carry the invoice data inside. Plain or scanned PDFs have no such data and are listed as skipped.</p></details><details><summary>Is this an official validation?</summary><p>No. The checks find arithmetic mistakes, missing fields and duplicates. They do not replace the KoSIT validator, ZATCA clearance or your accredited service provider.</p></details><details><summary>Can I delete the original files afterwards?</summary><p>Keep them. The original e-invoice is the legal document; the Excel file is a working copy. StapelSheet never changes your originals.</p></details><details><summary>Can it create or send invoices?</summary><p>No. It reads the invoices you have.</p></details></section>
+</main>
+<footer class="site"><a href="mailto:stapelsheet@agentmail.to">Contact: <bdi>stapelsheet@agentmail.to</bdi></a><a href="./vendor/LICENSES.txt">Open-source licences</a></footer>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

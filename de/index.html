@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self' blob:; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.lemonsqueezy.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Rechnungen (XML) nach Excel: XRechnung und ZUGFeRD im Stapel | StapelSheet</title>
+<meta name="description" content="Viele XRechnung- und ZUGFeRD-Dateien auf einmal in eine Excel-Datei umwandeln. Läuft im Browser, ohne Upload. Mit Positionen, Umsatzsteuer und Dublettenprüfung.">
+<link rel="canonical" href="https://raedro.github.io/stapelsheet/de/">
+<link rel="alternate" hreflang="en" href="https://raedro.github.io/stapelsheet/">
+<link rel="alternate" hreflang="de" href="https://raedro.github.io/stapelsheet/de/">
+<link rel="alternate" hreflang="ar" href="https://raedro.github.io/stapelsheet/ar/">
+<link rel="alternate" hreflang="x-default" href="https://raedro.github.io/stapelsheet/">
+<meta property="og:title" content="Ein Stapel E-Rechnungen hinein. Eine Excel-Datei heraus.">
+<meta property="og:description" content="Viele XRechnung- und ZUGFeRD-Dateien auf einmal in eine Excel-Datei umwandeln. Läuft im Browser, ohne Upload. Mit Positionen, Umsatzsteuer und Dublettenprüfung.">
+<meta property="og:url" content="https://raedro.github.io/stapelsheet/de/">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/sans-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"StapelSheet","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://raedro.github.io/stapelsheet/de/","description":"Viele XRechnung- und ZUGFeRD-Dateien auf einmal in eine Excel-Datei umwandeln. Läuft im Browser, ohne Upload. Mit Positionen, Umsatzsteuer und Dublettenprüfung.","offers":{"@type":"Offer","price":"49","priceCurrency":"EUR"}}</script>
+</head>
+<body data-base="../">
+<header class="site">
+<a class="logo" href="../de/"><img src="../icon.svg" alt="" width="28" height="28"><span>StapelSheet</span></a>
+<nav><a href="../de/xrechnung-in-excel/">Anleitung</a><a href="#price">Preis</a><a href="#faq">Fragen</a><a href="../" lang="en" hreflang="en">English</a><a href="../ar/" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+<main>
+<section class="hero">
+<div class="pitch"><h1>Ein Stapel E-Rechnungen hinein. Eine Excel-Datei heraus.</h1><p class="lead">Legen Sie Ihre E-Rechnungen ab. StapelSheet liest sie im Browser, rechnet die Summen nach, markiert Dubletten und schreibt eine saubere Arbeitsmappe. Keine Rechnung verlässt Ihren Computer.</p></div>
+<div class="stack">
+<button type="button" id="drop"><span class="big">XML-, PDF- oder ZIP-Dateien hier ablegen</span><span class="button primary">Dateien auswählen</span><span class="formats">XRechnung, ZUGFeRD, Factur-X, Peppol BIS, PINT AE, ZATCA</span></button>
+<input type="file" id="file" multiple accept=".xml,.pdf,.zip" hidden aria-label="Dateien auswählen">
+</div>
+<button type="button" class="link" id="sample">Mit Beispielrechnungen ausprobieren</button>
+</section>
+<p id="progress" role="status"></p>
+<section id="results"></section>
+<section class="about"><h2>Das steht in der Arbeitsmappe</h2><dl class="tabs"><div><dt>Rechnungen</dt><dd>Je eine Zeile: Nummer, Daten, Verkäufer, USt-IdNr., Netto, Umsatzsteuer, Brutto, Zahlbetrag, IBAN und Verwendungszweck.</dd></div><div><dt>Positionen</dt><dd>Alle Artikel aus allen Rechnungen mit Menge, Einzelpreis und Steuersatz, fertig zum Filtern.</dd></div><div><dt>Umsatzsteuer</dt><dd>Bemessungsgrundlage und Steuer je Satz und Kategorie, mit Befreiungsgrund.</dd></div><div><dt>Summen</dt><dd>Summen je Währung. Gutschriften sind abgezogen, Dubletten nicht enthalten.</dd></div><div><dt>Prüfung</dt><dd>Summen, die nicht aufgehen, fehlende Angaben, falsche IBAN-Prüfziffern und doppelt erhaltene Rechnungen.</dd></div></dl></section>
+<section class="about"><h2>Warum der Stapel wächst</h2><p class="sub">Die E-Rechnung wird schrittweise zur Pflicht. Stand 26. Dezember 2026; klären Sie Ihren Termin bitte mit Ihrer Steuerberatung.</p><ul class="dates"><li><h3>Deutschland</h3><p class="day">1. Januar 2027</p><p>Unternehmen mit mehr als 800.000 € Vorjahresumsatz müssen im inländischen B2B-Geschäft E-Rechnungen ausstellen. Die übrigen folgen 2028. <a href="https://www.ihk.de/erfurt/branchen/aktuelles/e-rechnung-diese-fristen-muessen-unternehmen-beachten-7266928" rel="noopener">Quelle</a></p></li><li><h3>Vereinigte Arabische Emirate</h3><p class="day">1. Januar 2027</p><p>Start für Unternehmen ab 50 Mio. AED Umsatz. Kleinere Unternehmen folgen am 1. Juli 2027. <a href="https://avask.com/blog/e-invoicing-uae/" rel="noopener">Quelle</a></p></li><li><h3>Saudi-Arabien</h3><p class="day">1. Februar 2027</p><p>Welle 25 der Integrationsphase, ab 187.500 SAR steuerpflichtigem Umsatz. <a href="https://kpmg.com/us/en/taxnewsflash/news/2026/07/saudi-arabia-e-invoicing-mandatory-for-taxpayers-with-revenue-above-sar-187500.html" rel="noopener">Quelle</a></p></li></ul></section>
+<section class="about" id="price"><h2>Lesen ist kostenlos. Einmal zahlen, alles exportieren.</h2><div class="plans"><section class="plan"><h3>Kostenlos</h3><p class="amount"><bdi>0 €</bdi></p><ul><li>Beliebig viele Rechnungen lesen und prüfen</li><li>Jede Rechnung ansehen und drucken</li><li>5 Rechnungen auf einmal exportieren</li></ul></section><section class="plan paid"><h3>Lizenz</h3><p class="amount"><bdi>49 €</bdi></p><ul><li>Beliebig viele Rechnungen exportieren</li><li>Auf bis zu 3 Computern nutzen</li><li>Einmalzahlung, kein Abo</li></ul><a class="button primary" data-buy href="mailto:stapelsheet@agentmail.to">Per E-Mail bestellen, €49</a><button type="button" class="link" data-key>Ich habe einen Lizenzschlüssel</button></section></div></section>
+<section class="about" id="faq"><h2>Fragen</h2><details><summary>Werden meine Rechnungen hochgeladen?</summary><p>Nein. Die Dateien werden von Code gelesen, der in Ihrem Browser läuft. Sie können diese Seite laden, die Internetverbindung trennen und XML-Dateien trotzdem verarbeiten.</p></details><details><summary>Was sendet oder speichert diese Seite?</summary><p>Keine Cookies und keine Analyse. Die Seite liegt bei GitHub; GitHub sieht wie jeder Webhoster Ihre IP-Adresse. Wenn Sie eine Lizenz aktivieren, wird der Schlüssel zur Prüfung an Lemon Squeezy gesendet und in Ihrem Browser gespeichert.</p></details><details><summary>Welche PDFs funktionieren?</summary><p>ZUGFeRD- und Factur-X-PDFs, denn sie enthalten die Rechnungsdaten. Einfache oder gescannte PDFs enthalten keine und erscheinen als übersprungen.</p></details><details><summary>Ist das eine offizielle Validierung?</summary><p>Nein. Die Prüfung findet Rechenfehler, fehlende Angaben und Dubletten. Sie ersetzt nicht den KoSIT-Validator.</p></details><details><summary>Kann ich die Originaldateien danach löschen?</summary><p>Bewahren Sie sie auf. Maßgeblich ist die originale E-Rechnung; die Excel-Datei ist eine Arbeitskopie. StapelSheet verändert Ihre Originale nicht.</p></details><details><summary>Kann StapelSheet Rechnungen erstellen oder versenden?</summary><p>Nein. Es liest die Rechnungen, die Sie haben.</p></details></section>
+</main>
+<footer class="site"><a href="mailto:stapelsheet@agentmail.to">Kontakt: <bdi>stapelsheet@agentmail.to</bdi></a><a href="../vendor/LICENSES.txt">Open-Source-Lizenzen</a></footer>
+<script type="module" src="../js/app.js"></script>
+</body>
+</html>
